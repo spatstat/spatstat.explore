@@ -285,9 +285,10 @@ Kcross.inhom(X, i, j, lambdaI=NULL, lambdaJ=NULL, \dots,
  \code{\link{pcf}}
 }
 \examples{
+    online <- interactive()
     # Lansing Woods data
     woods <- lansing
-    \testonly{woods <- woods[seq(1,npoints(woods), by=10)]}
+    if(!online) woods <- woods[seq(1,npoints(woods), by=10)]
     ma <- split(woods)$maple
     wh <- split(woods)$whiteoak
 
@@ -296,14 +297,18 @@ Kcross.inhom(X, i, j, lambdaI=NULL, lambdaJ=NULL, \dots,
     lambdaW <- density.ppp(wh, sigma=0.15, at="points")
     K <- Kcross.inhom(woods, "whiteoak", "maple", lambdaW, lambdaM)
 
-    # method (2): leave-one-out
+    # method (2): estimate intensities by nonparametric smoothing
+    #             using leave-one-out estimate at data points
     K <- Kcross.inhom(woods, "whiteoak", "maple", sigma=0.15)
 
     # method (3): fit parametric intensity model
     if(require("spatstat.model")) {
-    fit <- ppm(woods ~marks * polynom(x,y,2))
+      if(online) {
+        fit <- ppm(woods ~marks * polynom(x,y,2))
+      } else {
+        fit <- ppm(woods ~marks * x)
+      }
     # alternative (a): use fitted model as 'lambda' argument
-    online <- interactive()
     K <- Kcross.inhom(woods, "whiteoak", "maple",
                       lambdaI=fit, lambdaJ=fit,
                       update=online, leaveoneout=online)
@@ -318,13 +323,15 @@ Kcross.inhom(X, i, j, lambdaI=NULL, lambdaJ=NULL, \dots,
     K <- Kcross.inhom(woods, "whiteoak", "maple",
               lambda$whiteoak, lambda$maple)
     }
-    
+
+    if(online) {    
     # synthetic example: type A points have intensity 50,
     #                    type B points have intensity 100 * x
     lamB <- as.im(function(x,y){50 + 100 * x}, owin())
     X <- superimpose(A=runifpoispp(50), B=rpoispp(lamB))
     K <- Kcross.inhom(X, "A", "B",
         lambdaI=as.im(50, Window(X)), lambdaJ=lamB)
+    }
 }
 \author{
   \spatstatAuthors.

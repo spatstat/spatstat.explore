@@ -54,8 +54,8 @@ tolcon(X, \dots, nsim = 19, alternative=c("greater", "less", "two.sided"),
   relabelled data. This is repeated \code{nsim} times, yielding
   \code{nsim} relative risk images or \code{nsim} lists of images
   of the probabilities of each time. A Monte Carlo
-  p-value is computed at each pixel; these values are multiples of
-  \code{1/(nsim+1)}, so the default \code{nsim=19} produces p-values
+  \eqn{p}-value is computed at each pixel; these values are multiples of
+  \code{1/(nsim+1)}, so the default \code{nsim=19} produces \eqn{p}-values
   which are multiples of \code{1/20 = 0.05}.
 
   The result returned by \code{tolcon} is identical to the
@@ -63,7 +63,7 @@ tolcon(X, \dots, nsim = 19, alternative=c("greater", "less", "two.sided"),
   images of relative risk or type probability belongs to the
   additional class \code{"tolcon"}. Each image of class \code{"tolcon"}
   has an attribute \code{"pvalues"} which is an image
-  containing the relevant p-values. The class \code{"tolcon"} has a
+  containing the relevant \eqn{p}-values. The class \code{"tolcon"} has a
   plot method which first plots the image and then draws the
   tolerance contour.
 }
@@ -72,7 +72,7 @@ tolcon(X, \dots, nsim = 19, alternative=c("greater", "less", "two.sided"),
   Each image belongs to the additional class \code{"tolcon"}
   (for which there is a plot method) and
   has an attribute \code{"pvalues"} which is another image
-  containing the p-values.
+  containing the \eqn{p}-values.
 }
 \references{
   Hazelton, M.L. and Davies, T.M. (2009)
@@ -87,7 +87,7 @@ tolcon(X, \dots, nsim = 19, alternative=c("greater", "less", "two.sided"),
   \code{\link[spatstat.explore]{relrisk.ppp}}
 }
 \examples{
-   ns <- if(interactive()) 19 else 9
+   ns <- if(interactive()) 19 else 3
    Z <- tolcon(mucosa, sigma=0.1, nsim=ns)
    plot(Z, main="")
 }

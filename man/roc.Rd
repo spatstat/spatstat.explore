@@ -186,26 +186,30 @@
   \code{\link[spatstat.explore]{auc}}
 }
 \examples{
+  online <- interactive()
 
   gold <- rescale(murchison$gold, 1000, "km")
   faults <- rescale(murchison$faults, 1000, "km")
   dfault <- distfun(faults)
 
-  if(interactive()) {
+  if(online) {
     plot(roc(gold, dfault, method = "all", high=FALSE))
   } else {
-    ## reduce sample resolution to save computation time in test
-    plot(roc(gold, dfault, method = "all", high=FALSE, eps=8))
+    ## reduce sample size and image resolution to save computation time in test
+    Gold <- gold[c(TRUE, FALSE, FALSE)]
+    plot(roc(Gold, dfault, method = "all", high=FALSE, eps=15))
   }
 
   # Using either an image or reference population as baseline
   cases <- split(chorley)$larynx
   controls <- split(chorley)$lung
   covar <- distfun(as.ppp(chorley.extra$incin, W = Window(chorley)))
-  if(interactive()) {
+  if(online) {
     population <- density(controls, sigma=0.15, eps=0.1)
   } else {
-    ## reduce resolution to save computation time in test
+    ## reduce sample size and image resolution to save computation time in test
+    cases <- cases[c(TRUE, FALSE, FALSE)]
+    controls <- cases[c(TRUE, FALSE, FALSE)]
     population <- density(controls, sigma=0.3, eps=0.25)
   }
   population <- eval.im(pmax(population, 1e-10))

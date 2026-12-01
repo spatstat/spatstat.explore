@@ -179,12 +179,19 @@ Vmark(X, r=NULL,
   for factor-valued marks.
 }
 \examples{
-    plot(Emark(spruces))
-    E <- Emark(spruces, method="density", kernel="epanechnikov")
-    plot(Vmark(spruces))
+    if(interactive()) {
+      Spruces <- spruces
+      Finpines <- finpines
+    } else {
+      Spruces <- spruces[c(TRUE,FALSE,FALSE)]
+      Finpines <- finpines[c(TRUE,FALSE,FALSE)]
+    }
+    plot(Emark(Spruces))
+    E <- Emark(Spruces, method="density", kernel="epanechnikov")
+    plot(Vmark(Spruces))
 
-    plot(Emark(finpines))
-    V <- Vmark(finpines)
+    plot(Emark(Finpines))
+    V <- Vmark(Finpines)
 }
 \author{
   \adrian

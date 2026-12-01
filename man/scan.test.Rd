@@ -149,10 +149,18 @@ scan.test(X, r, ...,
   \code{\link{scanLRTS}}
 }
 \examples{
-   nsim <- if(interactive()) 19 else 2
-   rr <- if(interactive()) seq(0.5, 1, by=0.1) else c(0.5, 1)
+   if(interactive()) {
+     nsim <- 19
+     rr <- seq(0.5, 1, by=0.1)
+     Chorley <- chorley
+   } else {
+     ## reduce sample size to reduce package check time
+     nsim <- 2
+     rr <- c(0.5, 1)
+     Chorley <- chorley[c(TRUE, FALSE)]
+   }
    scan.test(redwood, 0.1 * rr, method="poisson", nsim=nsim)
-   scan.test(chorley, rr, method="binomial", case="larynx", nsim=nsim)
+   scan.test(Chorley, rr, method="binomial", case="larynx", nsim=nsim)
 }
 \keyword{htest}
 \keyword{spatial}

@@ -87,9 +87,14 @@
   \code{\link{bw.abram.ppp}}.
 }
 \examples{
-  X <- amacrine
-  if(!interactive()) X <- X[c(TRUE,FALSE,FALSE,FALSE)]
-  Z <- densityAdaptiveKernel(split(X), h0=0.15)
+  if(interactive()) {
+    X <- amacrine
+    h0 <- 0.15
+  } else {
+    X <- amacrine[seq(1, npoints(amacrine), by=6)]
+    h0 <- 0.1
+  }
+  Z <- densityAdaptiveKernel(split(X), h0=h0)
   plot(Z, main="Adaptive kernel estimate")
 }
 \keyword{spatial}
