@@ -137,10 +137,7 @@ scan.test(X, r, ...,
   \bold{26}, 1481--1496.
 }
 \author{\adrian
-  
-  
   and \rolf
-  
 }
 \seealso{
   \code{\link{plot.scan.test}},

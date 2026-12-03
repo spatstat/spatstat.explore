@@ -6,7 +6,7 @@
 #' A method for mapping the dense and sparse regions of a forest stand
 #' Applied Statistics 28 (1979) 14-19
 #'
-#' $Revision: 1.8 $ $Date: 2026/03/11 11:13:37 $
+#' $Revision: 1.10 $ $Date: 2026/12/03 04:37:59 $
 
 coxmap <- function(X, ...) {
   UseMethod("coxmap")
@@ -34,8 +34,10 @@ coxmap.ppp <- function(X, n, alpha=0.05, ...) {
       ## numerically stable
       #' Find quantiles as roots of function f(x, alpha) = CDF(x) - alpha
       f <- function(x, a) { 1 - sum(cok * exp(-(an + x/b1n)/kk)) - a}
-      dn <- try(uniroot(f, c(b2n, 3), a=alpha)$root, silent=TRUE)
-      sn <- try(uniroot(f, c(b2n, 3), a=1-alpha)$root, silent=TRUE)
+      dn <- try(uniroot(f, interval=c(b2n, 3), a=alpha)[["root"]],
+                silent=TRUE)
+      sn <- try(uniroot(f, interval=c(b2n, 3), a=1-alpha)[["root"]],
+                silent=TRUE)
       if(inherits(dn, "try-error") || inherits(sn, "try-error")) {
         #' root-finding failed
         use.normal.approx <- TRUE

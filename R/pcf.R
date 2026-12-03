@@ -3,7 +3,7 @@
 #'
 #' Calculate pair correlation function from point pattern (pcf.ppp)
 #' 
-#' $Revision: 1.100 $ $Date: 2026/05/22 02:06:34 $
+#' $Revision: 1.102 $ $Date: 2026/12/03 04:29:20 $
 #'
 #' Copyright (c) 2008-2026 Adrian Baddeley, Tilman Davies and Martin Hazelton
 
@@ -614,7 +614,8 @@ resolve.pcf.bandwidth <- function(X, ...,
       upper <- to
       for(i in seq_len(n)) {
         z[i] <- there.is.no.try(
-          uniroot(discrep, lower, upper, y=x[i], from=from, to=to)$root
+          uniroot(discrep, lower=lower, upper=upper,
+                  y=x[i], from=from, to=to)[["root"]]
         ) %orifnull% NA
       }
       return(z)
