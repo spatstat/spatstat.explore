@@ -486,6 +486,14 @@ local({
     V <- Smooth(longleaf, 5, geometric=TRUE, at="points")
     VV <- Smooth(X, 5, geometric=TRUE, at="points")
   }
+  if(ALWAYS) {
+    ## argument 'leaveoneout' must be respected
+    A <- Smooth(longleaf, 5, geometric=TRUE, at="points", leaveoneout=FALSE)
+    B <- exp(Smooth(longleaf %mark% log(marks(longleaf)), 5,
+                    at="points", leaveoneout=FALSE))
+    if(max(abs(A/B - 1)) > 1e-6)
+      stop("Smooth.ppp(geometric=TRUE) ignores leaveoneout=FALSE")
+  }
 
   if(FULLTEST) {
     ## isotropic and anisotropic cases of bw.smoothppp

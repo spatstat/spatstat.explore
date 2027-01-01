@@ -81,6 +81,7 @@ Smooth.ppp <- function(X, sigma=NULL, ...,
   ## geometric mean smoothing
   if(geometric) 
     return(ExpSmoothLog(X, sigma=sigma, ..., at=at,
+                        leaveoneout=leaveoneout,
                         adjust=adjust, varcov=varcov,
                         kernel=kernel, scalekernel=scalekernel,
                         se=se, loctype=loctype, wtype=wtype,
