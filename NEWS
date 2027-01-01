@@ -13,6 +13,10 @@ BUG FIXES
     If 'convert.bw' was a function, the results were garbled.
     Fixed.
 
+    o Smooth.ppp
+    Argument 'leaveoneout' was ignored when 'geometric=TRUE'.
+    Fixed.
+
         CHANGES IN spatstat.explore VERSION 3.8-5
 
 OVERVIEW
